@@ -1,0 +1,60 @@
+@startuml
+class logic.WeightItem {
+- double weight
++ double cost()
++ String toString()
++ double scale()
++ double getWeight()
++ void setWeight(double)
+}
+
+
+class logic.UnitItem {
+- int amount
++ double cost()
++ int getAmount()
++ void setAmount(int)
++ String toString()
+}
+
+
+abstract class logic.Item {
+# String name
+# double unitPrice
++ {abstract}double cost()
++ String getName()
++ double getUnitPrice()
++ void setName(String)
++ void setUnitPrice(double)
+}
+
+
+class logic.ShoppingCart {
+- int requiredUnitItems
+- int requiredWeightItems
+- int discount
+- ArrayList<Item> items
++ void addItem(Item)
++ double checkOut()
++ boolean isDiscounted()
+}
+
+
+class logic.GroceryStore {
++ {static} Scanner in
++ {static} ShoppingCart cart
++ {static} void main(String[])
++ {static} void showMenu()
++ {static} void addWeightItemMenu()
++ {static} void addUnitItemMenu()
++ {static} void viewAllItemMenu()
++ {static} void checkOutMenu()
++ {static} void viewPromotion()
+}
+
+
+
+
+logic.Item <|-- logic.WeightItem
+logic.Item <|-- logic.UnitItem
+@enduml
